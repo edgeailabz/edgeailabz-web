@@ -82,72 +82,15 @@ nav {
 .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
 .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
 
-/* Hero */
-.hero { padding: 72px 0 64px; background: var(--bg); border-bottom: 1px solid var(--border); }
-.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+/* Sections & Cards */
+section { padding: 72px 0; }
+section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .kicker {
   display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--cyan); background: #e0f2fe;
   padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
 }
-h1 { font-size: clamp(34px, 4.5vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 18px; color: var(--text); }
-.hero p { font-size: 17px; color: var(--muted); max-width: 600px; margin-bottom: 28px; }
-.hero-img-card {
-  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 20px;
-  padding: 28px; text-align: center; box-shadow: var(--shadow);
-}
-.hero-img-card img { margin: 0 auto; max-height: 300px; object-fit: contain; }
-
-/* Sections & Cards */
-section { padding: 72px 0; }
-section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.sec-head { max-width: 760px; margin-bottom: 36px; }
-.sec-head h2 { font-size: clamp(22px, 2.5vw, 28px); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 10px; color: var(--text); }
-.sec-head p { font-size: 15.5px; color: var(--muted); }
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-  padding: 26px; box-shadow: var(--shadow); transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.card:hover { transform: translateY(-2px); border-color: var(--cyan); }
-.card img.agent-thumb { width: 100%; height: 190px; object-fit: contain; background: #fff; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border); padding: 8px; }
-.tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
-.tag.em { background: #d1fae5; color: #065f46; }
-.tag.cy { background: #e0f2fe; color: #075985; }
-.tag.vi { background: #ede9fe; color: #5b21b6; }
-.tag.am { background: #fef3c7; color: #92400e; }
-.card h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
-.card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-.card ul { list-style: none; padding: 0; margin: 0; }
-.card ul li { font-size: 14px; color: var(--muted); padding: 5px 0 5px 18px; position: relative; }
-.card ul li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
-
-/* Workflow Block Diagram */
-.flow-box {
-  background: #fff; border: 1px solid var(--border); border-radius: 16px;
-  padding: 28px; box-shadow: var(--shadow); overflow-x: auto;
-}
-.step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
-.step-card {
-  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
-}
-.step-num {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; border-radius: 8px; background: var(--cyan); color: #fff;
-  font-size: 13px; font-weight: 800; margin-bottom: 10px;
-}
-.step-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-.step-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
-
-/* Table */
-.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th { text-align: left; padding: 14px 18px; background: var(--bg-alt); color: var(--cyan); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
-td { padding: 13px 18px; border-bottom: 1px solid var(--border); color: var(--muted); }
-tr.hi td { background: #ecfdf5; color: #064e3b; font-weight: 600; }
-tr.hi-cy td { background: #f0f9ff; color: #0c4a6e; font-weight: 600; }
-.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+h1 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 12px; color: var(--text); }
 code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0369a1; }
 
 /* Contact / Request Form */
@@ -172,7 +115,6 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
 
 @media (max-width: 900px) {
-  .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .menu-toggle {
     display: inline-flex; align-items: center; justify-content: center;
     background: #fff; border: 1px solid var(--border); border-radius: 8px;
@@ -232,20 +174,19 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
   </div>
 </nav>
 
-
 <section class="alt" style="min-height: 78vh;">
   <div class="container">
     <div style="text-align:center; max-width:680px; margin:0 auto 36px;">
       <span class="kicker">Pilot &amp; Demo Requests</span>
-      <h1 style="font-size: clamp(28px, 3.6vw, 40px); margin-bottom:12px;">Book a Pilot or Request an Agent Demo</h1>
+      <h1>Book a Pilot or Request an Agent Demo</h1>
       <p style="color:var(--muted); font-size:16px;">Select your request type below. The email subject updates automatically and sends your details directly to <strong>edgeailabz@gmail.com</strong> without opening your email app.</p>
     </div>
 
     <div class="form-card">
-      <form id="requestForm" action="https://formsubmit.co/edgeailabz@gmail.com" method="POST">
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_subject" id="hiddenSubject" value="EdgeAILabz — Book a 2-Week Pilot" />
-        <input type="hidden" name="_template" value="table" />
+      <form id="requestForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="ab7a6f04-d38c-4d34-90c0-cea7b51d910f" />
+        <input type="hidden" name="subject" id="hiddenSubject" value="EdgeAILabz — Book a 2-Week Pilot" />
+        <input type="hidden" name="from_name" value="EdgeAILabz Website" />
 
         <div class="form-group">
           <label for="requestType">Request Type</label>
@@ -260,7 +201,7 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
 
         <div class="form-group">
           <label for="subject">Email Subject (Auto-Updated)</label>
-          <input type="text" id="subject" name="subject" readonly value="EdgeAILabz — Book a 2-Week Pilot" />
+          <input type="text" id="subject" readonly value="EdgeAILabz — Book a 2-Week Pilot" />
         </div>
 
         <div class="form-group">
@@ -280,7 +221,6 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
   </div>
 </section>
 
-
 <footer>
   <div class="container footer-inner">
     <div style="display:flex;align-items:center;gap:12px;">
@@ -290,7 +230,6 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
     <div>Contact: <a href="mailto:edgeailabz@gmail.com" style="color:#0284c7;font-weight:600;">edgeailabz@gmail.com</a></div>
   </div>
 </footer>
-
 
 <script>
 (function () {
