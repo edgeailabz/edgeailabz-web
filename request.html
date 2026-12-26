@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Book a Pilot & Request Demo — EdgeAILabz</title>
+<link rel="icon" type="image/png" href="d6ee23df.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
@@ -41,13 +42,14 @@ nav {
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 20px; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 20px; position: relative; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { height: 46px; width: 46px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 2px; }
 .brand-name { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.1; }
 .brand-sub { font-size: 11px; font-weight: 600; color: var(--cyan); letter-spacing: 0.02em; }
 .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14.5px; font-weight: 500; color: var(--muted); }
 .nav-links a:hover { color: var(--cyan); }
+.menu-toggle { display: none; }
 .dropdown { position: relative; }
 .dropdown-btn {
   display: inline-flex; align-items: center; gap: 6px;
@@ -171,7 +173,32 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
 
 @media (max-width: 900px) {
   .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
+  .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 20px; cursor: pointer; color: var(--text);
+  }
+  .nav-cta-btn { display: none; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px; left: 0; right: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 24px;
+    gap: 14px;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    z-index: 99;
+  }
+  .nav-links.open { display: flex; }
+  .dropdown { width: 100%; }
+  .dropdown-menu {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    box-shadow: none; border: none; padding: 4px 0 0 12px; display: none; min-width: 0;
+  }
+  .dropdown.open .dropdown-menu { display: block; }
 }
 </style>
 </head>
@@ -186,10 +213,11 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
         <div class="brand-sub">Specialized AI Agents for Embedded</div>
       </div>
     </a>
+    <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <div class="dropdown">
-        <span class="dropdown-btn">Agents ▾</span>
+        <span class="dropdown-btn" onclick="this.parentElement.classList.toggle('open')">Agents ▾</span>
         <div class="dropdown-menu">
           <a href="edge-ai-agent.html">Edge AI Agent<span>QaaS Engine · Python to Embedded</span></a>
           <a href="sdlc-agent.html">Full SW SDLC Agent<span>Req → HLD → LLD → Code → Test</span></a>
@@ -200,7 +228,7 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
       <a href="edge-ai-agent.html#benchmarks">Benchmarks</a>
       <a href="request.html?type=pilot">2-Week Pilot</a>
     </div>
-    <a href="request.html?type=pilot" class="btn btn-primary">Book a Pilot</a>
+    <a href="request.html?type=pilot" class="btn btn-primary nav-cta-btn">Book a Pilot</a>
   </div>
 </nav>
 
@@ -210,11 +238,15 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
     <div style="text-align:center; max-width:680px; margin:0 auto 36px;">
       <span class="kicker">Pilot &amp; Demo Requests</span>
       <h1 style="font-size: clamp(28px, 3.6vw, 40px); margin-bottom:12px;">Book a Pilot or Request an Agent Demo</h1>
-      <p style="color:var(--muted); font-size:16px;">Select your request type below. The email subject updates automatically and sends your details directly to <strong>edgeailabz@gmail.com</strong>.</p>
+      <p style="color:var(--muted); font-size:16px;">Select your request type below. The email subject updates automatically and sends your details directly to <strong>edgeailabz@gmail.com</strong> without opening your email app.</p>
     </div>
 
     <div class="form-card">
-      <form id="requestForm">
+      <form id="requestForm" action="https://formsubmit.co/edgeailabz@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_subject" id="hiddenSubject" value="EdgeAILabz — Book a 2-Week Pilot" />
+        <input type="hidden" name="_template" value="table" />
+
         <div class="form-group">
           <label for="requestType">Request Type</label>
           <select id="requestType" name="requestType">
@@ -242,7 +274,7 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
         </div>
 
         <button type="submit" class="btn btn-primary" style="width:100%; padding:14px; font-size:15.5px;">Send request</button>
-        <p class="form-note">Clicking <strong>Send request</strong> opens your email client pre-filled to <code>edgeailabz@gmail.com</code> with your subject, email ID, and message.</p>
+        <p class="form-note">Submissions are delivered directly to <code>edgeailabz@gmail.com</code>.</p>
       </form>
     </div>
   </div>
@@ -272,10 +304,12 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
 
   const select = document.getElementById('requestType');
   const subjectInput = document.getElementById('subject');
-  const form = document.getElementById('requestForm');
+  const hiddenSubject = document.getElementById('hiddenSubject');
 
   function updateSubject() {
-    subjectInput.value = subjects[select.value] || subjects['pilot'];
+    const val = subjects[select.value] || subjects['pilot'];
+    subjectInput.value = val;
+    if (hiddenSubject) hiddenSubject.value = val;
   }
 
   const params = new URLSearchParams(window.location.search);
@@ -286,26 +320,6 @@ footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border);
   updateSubject();
 
   select.addEventListener('change', updateSubject);
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    const requesterEmail = document.getElementById('email').value.trim();
-    const msg = document.getElementById('message').value.trim();
-    const subj = subjectInput.value;
-
-    const bodyLines = [
-      'Request Type: ' + select.options[select.selectedIndex].text,
-      'Requester Email: ' + requesterEmail,
-      '',
-      'Message:',
-      msg || '(No additional message provided)'
-    ];
-    const mailtoUrl = 'mailto:edgeailabz@gmail.com?subject='
-      + encodeURIComponent(subj)
-      + '&body=' + encodeURIComponent(bodyLines.join('\n'));
-
-    window.location.href = mailtoUrl;
-  });
 })();
 </script>
 
