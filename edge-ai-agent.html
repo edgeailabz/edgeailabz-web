@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Edge AI Agent (qaas_engine) — EdgeAILabz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --cyan: #0284c7;
+  --emerald: #059669;
+  --violet: #7c3aed;
+  --amber: #d97706;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* Nav & Dropdown */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { height: 46px; width: 46px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 2px; }
+.brand-name { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.1; }
+.brand-sub { font-size: 11px; font-weight: 600; color: var(--cyan); letter-spacing: 0.02em; }
+.nav-links { display: flex; align-items: center; gap: 28px; font-size: 14.5px; font-weight: 500; color: var(--muted); }
+.nav-links a:hover { color: var(--cyan); }
+.dropdown { position: relative; }
+.dropdown-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer; font-weight: 600; color: var(--text);
+  padding: 8px 4px;
+}
+.dropdown-menu {
+  position: absolute; top: 100%; left: 0; min-width: 240px;
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  padding: 8px; opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: all 0.18s ease;
+}
+.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-menu a {
+  display: block; padding: 10px 14px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; color: var(--text);
+}
+.dropdown-menu a:hover { background: var(--bg-alt); color: var(--cyan); }
+.dropdown-menu a span { display: block; font-size: 11.5px; color: var(--subtle); font-weight: 400; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 22px; border-radius: 10px; font-size: 14px; font-weight: 600;
+  transition: all 0.18s ease; cursor: pointer; border: 1px solid transparent;
+}
+.btn-primary { background: linear-gradient(135deg, #0284c7, #059669); color: #fff; }
+.btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+.btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* Hero */
+.hero { padding: 72px 0 64px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+.kicker {
+  display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cyan); background: #e0f2fe;
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+}
+h1 { font-size: clamp(34px, 4.5vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 18px; color: var(--text); }
+.hero p { font-size: 17px; color: var(--muted); max-width: 600px; margin-bottom: 28px; }
+.hero-img-card {
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 20px;
+  padding: 28px; text-align: center; box-shadow: var(--shadow);
+}
+.hero-img-card img { margin: 0 auto; max-height: 300px; object-fit: contain; }
+
+/* Sections & Cards */
+section { padding: 72px 0; }
+section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.sec-head { max-width: 760px; margin-bottom: 36px; }
+.sec-head h2 { font-size: clamp(22px, 2.5vw, 28px); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 10px; color: var(--text); }
+.sec-head p { font-size: 15.5px; color: var(--muted); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 26px; box-shadow: var(--shadow); transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+.card img.agent-thumb { width: 100%; height: 190px; object-fit: contain; background: #fff; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border); padding: 8px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
+.tag.em { background: #d1fae5; color: #065f46; }
+.tag.cy { background: #e0f2fe; color: #075985; }
+.tag.vi { background: #ede9fe; color: #5b21b6; }
+.tag.am { background: #fef3c7; color: #92400e; }
+.card h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.card ul { list-style: none; padding: 0; margin: 0; }
+.card ul li { font-size: 14px; color: var(--muted); padding: 5px 0 5px 18px; position: relative; }
+.card ul li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
+
+/* Workflow Block Diagram */
+.flow-box {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px; box-shadow: var(--shadow); overflow-x: auto;
+}
+.step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+.step-card {
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+}
+.step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px; background: var(--cyan); color: #fff;
+  font-size: 13px; font-weight: 800; margin-bottom: 10px;
+}
+.step-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.step-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+/* Table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 14px 18px; background: var(--bg-alt); color: var(--cyan); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
+td { padding: 13px 18px; border-bottom: 1px solid var(--border); color: var(--muted); }
+tr.hi td { background: #ecfdf5; color: #064e3b; font-weight: 600; }
+tr.hi-cy td { background: #f0f9ff; color: #0c4a6e; font-weight: 600; }
+.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0369a1; }
+
+/* Contact / Request Form */
+.form-card {
+  max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid var(--border);
+  border-radius: 18px; padding: 36px; box-shadow: var(--shadow);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+  font-family: inherit; font-size: 14.5px; color: var(--text); background: #fff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+.form-group input[readonly] { background: var(--bg-alt); color: var(--cyan); font-weight: 600; }
+.form-note { font-size: 13px; color: var(--subtle); margin-top: 14px; text-align: center; }
+
+footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border); color: var(--subtle); font-size: 13.5px; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+
+@media (max-width: 900px) {
+  .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <img src="d6ee23df.png" alt="EdgeAILabz Logo" />
+      <div>
+        <div class="brand-name">EdgeAILabz</div>
+        <div class="brand-sub">Specialized AI Agents for Embedded</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <span class="dropdown-btn">Agents ▾</span>
+        <div class="dropdown-menu">
+          <a href="edge-ai-agent.html">Edge AI Agent<span>QaaS Engine · Python to Embedded</span></a>
+          <a href="sdlc-agent.html">Full SW SDLC Agent<span>Req → HLD → LLD → Code → Test</span></a>
+          <a href="ut-agent.html">UT Agent (GTest)<span>Automated C++ Unit Testing</span></a>
+          <a href="gcc-debug-agent.html">GCC Debugging Agent<span>Compiler, Linker &amp; Crash Fixes</span></a>
+        </div>
+      </div>
+      <a href="edge-ai-agent.html#benchmarks">Benchmarks</a>
+      <a href="request.html?type=pilot">2-Week Pilot</a>
+    </div>
+    <a href="request.html?type=pilot" class="btn btn-primary">Book a Pilot</a>
+  </div>
+</nav>
+
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="kicker">Agent 01 · Edge AI Agent</span>
+      <h1>From Python Prototype to Verified Embedded SW</h1>
+      <p>The Edge AI Agent uses <strong>qaas_engine</strong> to inspect, quantize, and port vision models and full Python applications into deterministic C++ embedded software with guaranteed reference parity.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="https://github.com/edgeailabz/qaas_engine" target="_blank" rel="noopener" class="btn btn-primary">Explore qaas_engine Free on GitHub →</a>
+        <a href="request.html?type=edge-ai" class="btn btn-outline">Request Edge AI Agent Demo</a>
+      </div>
+    </div>
+    <div class="hero-img-card">
+      <img src="agent_edge_ai.png" alt="Edge AI Agent Robot" />
+    </div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <h2>4-Step Python to Embedded SW Workflow</h2>
+      <p>End-to-end automated pipeline powered by our open-source <code>qaas_engine</code>.</p>
+    </div>
+    <div class="flow-box">
+      <svg viewBox="0 0 1000 130" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="20" width="215" height="90" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="117" y="55" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#075985">a. Model Analysis</text>
+        <text x="117" y="78" text-anchor="middle" font-family="Inter" font-size="11.5" fill="#0f172a">qaas_engine ONNX Audit</text>
+        <path d="M225 65 L260 65" stroke="#0284c7" stroke-width="3" marker-end="url(#arr)"/>
+        <rect x="265" y="20" width="215" height="90" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="372" y="55" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#065f46">b. QDQ Conversion</text>
+        <text x="372" y="78" text-anchor="middle" font-family="Inter" font-size="11.5" fill="#0f172a">A16W8 / A8W8 Safe</text>
+        <path d="M480 65 L515 65" stroke="#059669" stroke-width="3" marker-end="url(#arr)"/>
+        <rect x="520" y="20" width="215" height="90" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="627" y="55" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#5b21b6">c. Python → C++</text>
+        <text x="627" y="78" text-anchor="middle" font-family="Inter" font-size="11.5" fill="#0f172a">Pre/Post &amp; App Logic</text>
+        <path d="M735 65 L770 65" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr)"/>
+        <rect x="775" y="20" width="215" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="882" y="55" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#92400e">d. Embedded Parity</text>
+        <text x="882" y="78" text-anchor="middle" font-family="Inter" font-size="11.5" fill="#0f172a">Match Python Ref Output</text>
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker></defs>
+      </svg>
+      <div class="step-grid">
+        <div class="step-card"><div class="step-num">a</div><h4>Model Analysis (qaas_engine)</h4><p>Inspects ONNX opsets, dynamic inputs, risky ops, and layer-wise quantization sensitivity &amp; weight/bias outliers.</p></div>
+        <div class="step-card"><div class="step-num">b</div><h4>Model Conversion (QDQ)</h4><p>Applies QDQ mixed-precision (<code>A16W8</code> or pure-<code>A8W8</code> safe-tail <code>p99.99</code>) exported directly from <code>qaas_engine</code>.</p></div>
+        <div class="step-card"><div class="step-num">c</div><h4>Python App → C++</h4><p>Translates Python/NumPy/OpenCV preprocessing, decoding, NMS, and tracking into clean, zero-GIL C++17 code.</p></div>
+        <div class="step-card"><div class="step-num">d</div><h4>Embedded SW &amp; Parity</h4><p>Packages the embedded binary and verifies outputs match the Python reference across golden test vectors.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="benchmarks">
+  <div class="container">
+    <div class="sec-head">
+      <span class="tag em">Open-Source Core &amp; Verified Accuracy</span>
+      <h2>About qaas_engine &amp; Verified COCO val2017 Quantization Benchmarks</h2>
+      <p><strong>qaas_engine</strong> is our hardware-agnostic Quantization-as-a-Service (QaaS) engine for ONNX graph inspection, layer-wise sensitivity profiling, weight/bias outlier detection, and mixed-precision QDQ optimization—designed to run cleanly before you touch any vendor NPU compiler (such as Hailo DFC, TensorRT, QNN, or TI TIDL).</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 32px;">
+      <div class="card">
+        <span class="tag cy">Zero-Leak Hygiene</span>
+        <h3>SHA-256 Calibration Splits</h3>
+        <p>Stratified calibration sets are hashed and excluded from held-out evaluation so accuracy numbers remain strictly audit-ready.</p>
+      </div>
+      <div class="card">
+        <span class="tag em">Outlier &amp; Tail Safety</span>
+        <h3>Safe-Tail p99.99 Clipping</h3>
+        <p>Preserves sparse classification logits on pure-INT8 (<code>A8W8</code>) targets while automatically flagging extreme attention/bias outliers.</p>
+      </div>
+      <div class="card">
+        <span class="tag vi">Vendor-Clean Core</span>
+        <h3>Isolated NPU Bridges</h3>
+        <p>Keeps your core workflow hardware-agnostic with isolated worker adapters—making multi-silicon portability practical.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model / Recipe</th>
+            <th class="num">mAP50</th>
+            <th class="num">mAP50-95</th>
+            <th class="num">Artifact Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>YOLOv8n</strong> FP32 Baseline</td>
+            <td class="num">0.53229</td>
+            <td class="num">0.38734</td>
+            <td class="num">12.23 MB</td>
+          </tr>
+          <tr class="hi-cy">
+            <td>YOLOv8n A8W8 Safe (<code>p99.99</code>)</td>
+            <td class="num">0.49279</td>
+            <td class="num">0.35336</td>
+            <td class="num">3.50 MB</td>
+          </tr>
+          <tr class="hi">
+            <td>YOLOv8n v2 A16W8 (99.97% retained)</td>
+            <td class="num">0.53215</td>
+            <td class="num">0.38611</td>
+            <td class="num">4.94 MB</td>
+          </tr>
+          <tr>
+            <td><strong>YOLO11n</strong> FP32 Baseline</td>
+            <td class="num">0.57273</td>
+            <td class="num">0.41958</td>
+            <td class="num">10.24 MB</td>
+          </tr>
+          <tr class="hi-cy">
+            <td>YOLO11n A8W8 Safe (<code>p99.99</code>)</td>
+            <td class="num">0.50311</td>
+            <td class="num">0.35781</td>
+            <td class="num">3.15 MB</td>
+          </tr>
+          <tr class="hi">
+            <td>YOLO11n v2 A16W8 (99.51% retained)</td>
+            <td class="num">0.56995</td>
+            <td class="num">0.41608</td>
+            <td class="num">3.26 MB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--subtle);margin-top:12px;">Measured on 500 strictly held-out COCO <code>val2017</code> images (<code>seed=42</code>, excluding all 64 calibration IDs) on CPU ONNX Runtime.</p>
+
+    <div style="margin-top:32px;text-align:center;">
+      <a href="https://github.com/edgeailabz/qaas_engine" target="_blank" rel="noopener" class="btn btn-primary">Explore qaas_engine for Free on GitHub →</a>
+      <a href="request.html?type=edge-ai" class="btn btn-outline" style="margin-left:10px;">Request Edge AI Agent Demo</a>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container footer-inner">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="d6ee23df.png" alt="EdgeAILabz" style="height:36px;width:36px;object-fit:contain;border-radius:8px;border:1px solid #e2e8f0;padding:2px;" />
+      <div><strong style="color:#0f172a;">EdgeAILabz</strong> · Specialized AI Agents for Embedded</div>
+    </div>
+    <div>Contact: <a href="mailto:edgeailabz@gmail.com" style="color:#0284c7;font-weight:600;">edgeailabz@gmail.com</a></div>
+  </div>
+</footer>
+
+
+</body>
+</html>

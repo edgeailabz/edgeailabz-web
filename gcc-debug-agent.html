@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GCC Debugging Agent — EdgeAILabz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --cyan: #0284c7;
+  --emerald: #059669;
+  --violet: #7c3aed;
+  --amber: #d97706;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* Nav & Dropdown */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { height: 46px; width: 46px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 2px; }
+.brand-name { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.1; }
+.brand-sub { font-size: 11px; font-weight: 600; color: var(--cyan); letter-spacing: 0.02em; }
+.nav-links { display: flex; align-items: center; gap: 28px; font-size: 14.5px; font-weight: 500; color: var(--muted); }
+.nav-links a:hover { color: var(--cyan); }
+.dropdown { position: relative; }
+.dropdown-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer; font-weight: 600; color: var(--text);
+  padding: 8px 4px;
+}
+.dropdown-menu {
+  position: absolute; top: 100%; left: 0; min-width: 240px;
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  padding: 8px; opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: all 0.18s ease;
+}
+.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-menu a {
+  display: block; padding: 10px 14px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; color: var(--text);
+}
+.dropdown-menu a:hover { background: var(--bg-alt); color: var(--cyan); }
+.dropdown-menu a span { display: block; font-size: 11.5px; color: var(--subtle); font-weight: 400; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 22px; border-radius: 10px; font-size: 14px; font-weight: 600;
+  transition: all 0.18s ease; cursor: pointer; border: 1px solid transparent;
+}
+.btn-primary { background: linear-gradient(135deg, #0284c7, #059669); color: #fff; }
+.btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+.btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* Hero */
+.hero { padding: 72px 0 64px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+.kicker {
+  display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cyan); background: #e0f2fe;
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+}
+h1 { font-size: clamp(34px, 4.5vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 18px; color: var(--text); }
+.hero p { font-size: 17px; color: var(--muted); max-width: 600px; margin-bottom: 28px; }
+.hero-img-card {
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 20px;
+  padding: 28px; text-align: center; box-shadow: var(--shadow);
+}
+.hero-img-card img { margin: 0 auto; max-height: 300px; object-fit: contain; }
+
+/* Sections & Cards */
+section { padding: 72px 0; }
+section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.sec-head { max-width: 760px; margin-bottom: 36px; }
+.sec-head h2 { font-size: clamp(22px, 2.5vw, 28px); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 10px; color: var(--text); }
+.sec-head p { font-size: 15.5px; color: var(--muted); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 26px; box-shadow: var(--shadow); transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+.card img.agent-thumb { width: 100%; height: 190px; object-fit: contain; background: #fff; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border); padding: 8px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
+.tag.em { background: #d1fae5; color: #065f46; }
+.tag.cy { background: #e0f2fe; color: #075985; }
+.tag.vi { background: #ede9fe; color: #5b21b6; }
+.tag.am { background: #fef3c7; color: #92400e; }
+.card h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.card ul { list-style: none; padding: 0; margin: 0; }
+.card ul li { font-size: 14px; color: var(--muted); padding: 5px 0 5px 18px; position: relative; }
+.card ul li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
+
+/* Workflow Block Diagram */
+.flow-box {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px; box-shadow: var(--shadow); overflow-x: auto;
+}
+.step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+.step-card {
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+}
+.step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px; background: var(--cyan); color: #fff;
+  font-size: 13px; font-weight: 800; margin-bottom: 10px;
+}
+.step-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.step-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+/* Table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 14px 18px; background: var(--bg-alt); color: var(--cyan); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
+td { padding: 13px 18px; border-bottom: 1px solid var(--border); color: var(--muted); }
+tr.hi td { background: #ecfdf5; color: #064e3b; font-weight: 600; }
+tr.hi-cy td { background: #f0f9ff; color: #0c4a6e; font-weight: 600; }
+.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0369a1; }
+
+/* Contact / Request Form */
+.form-card {
+  max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid var(--border);
+  border-radius: 18px; padding: 36px; box-shadow: var(--shadow);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+  font-family: inherit; font-size: 14.5px; color: var(--text); background: #fff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+.form-group input[readonly] { background: var(--bg-alt); color: var(--cyan); font-weight: 600; }
+.form-note { font-size: 13px; color: var(--subtle); margin-top: 14px; text-align: center; }
+
+footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border); color: var(--subtle); font-size: 13.5px; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+
+@media (max-width: 900px) {
+  .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <img src="d6ee23df.png" alt="EdgeAILabz Logo" />
+      <div>
+        <div class="brand-name">EdgeAILabz</div>
+        <div class="brand-sub">Specialized AI Agents for Embedded</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <span class="dropdown-btn">Agents ▾</span>
+        <div class="dropdown-menu">
+          <a href="edge-ai-agent.html">Edge AI Agent<span>QaaS Engine · Python to Embedded</span></a>
+          <a href="sdlc-agent.html">Full SW SDLC Agent<span>Req → HLD → LLD → Code → Test</span></a>
+          <a href="ut-agent.html">UT Agent (GTest)<span>Automated C++ Unit Testing</span></a>
+          <a href="gcc-debug-agent.html">GCC Debugging Agent<span>Compiler, Linker &amp; Crash Fixes</span></a>
+        </div>
+      </div>
+      <a href="edge-ai-agent.html#benchmarks">Benchmarks</a>
+      <a href="request.html?type=pilot">2-Week Pilot</a>
+    </div>
+    <a href="request.html?type=pilot" class="btn btn-primary">Book a Pilot</a>
+  </div>
+</nav>
+
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="kicker">Agent 04 · GCC Debugging Agent</span>
+      <h1>Faster Root-Cause Fixes for Embedded GCC Builds</h1>
+      <p>Stop losing hours decoding C++ template errors, linker failures, and sanitizer crashes. The GCC Debugging Agent analyzes logs, isolates root causes, and proposes minimal, build-verified patches.</p>
+      <a href="request.html?type=gcc" class="btn btn-primary">Request GCC Debugging Agent Demo</a>
+    </div>
+    <div class="hero-img-card">
+      <img src="agent_gcc.png" alt="GCC Debugging Agent Robot" />
+    </div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Embedded Debugging Workflow</h2>
+      <p>Closed-loop diagnosis from raw compiler or crash log to clean verified patch.</p>
+    </div>
+    <div class="flow-box">
+      <svg viewBox="0 0 960 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker></defs>
+        <g font-family="Inter" font-size="12.5" font-weight="700" text-anchor="middle">
+          <rect x="10" y="25" width="205" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="112" y="65" fill="#92400e">1. Capture Error / Log</text>
+          <path d="M215 60 L250 60" stroke="#d97706" stroke-width="2" marker-end="url(#a4)"/>
+          <rect x="255" y="25" width="205" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="357" y="65" fill="#075985">2. GCC / ASan Analysis</text>
+          <path d="M460 60 L495 60" stroke="#d97706" stroke-width="2" marker-end="url(#a4)"/>
+          <rect x="500" y="25" width="205" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="602" y="65" fill="#5b21b6">3. Root-Cause Patch</text>
+          <path d="M705 60 L740 60" stroke="#d97706" stroke-width="2" marker-end="url(#a4)"/>
+          <rect x="745" y="25" width="205" height="70" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/><text x="847" y="65" fill="#065f46">4. Verify Rebuild &amp; PR</text>
+        </g>
+      </svg>
+      <div class="step-grid">
+        <div class="step-card"><div class="step-num" style="background:var(--amber);">1</div><h4>Log &amp; Fault Capture</h4><p>Ingests GCC compiler errors, <code>-Wall -Wextra</code> warnings, linker map failures, and ASan/UBSan/GDB traces.</p></div>
+        <div class="step-card"><div class="step-num" style="background:var(--amber);">2</div><h4>Semantic Analysis</h4><p>Traces template instantiation stacks, missing symbols, ABI mismatches, and memory lifetime faults.</p></div>
+        <div class="step-card"><div class="step-num" style="background:var(--amber);">3</div><h4>Minimal Patch Generation</h4><p>Writes targeted, idiomatic C++ fixes without altering unrelated modules or architecture.</p></div>
+        <div class="step-card"><div class="step-num" style="background:var(--amber);">4</div><h4>Verified Rebuild</h4><p>Re-runs the GCC build and relevant unit tests to confirm a clean, warning-free resolution.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container footer-inner">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="d6ee23df.png" alt="EdgeAILabz" style="height:36px;width:36px;object-fit:contain;border-radius:8px;border:1px solid #e2e8f0;padding:2px;" />
+      <div><strong style="color:#0f172a;">EdgeAILabz</strong> · Specialized AI Agents for Embedded</div>
+    </div>
+    <div>Contact: <a href="mailto:edgeailabz@gmail.com" style="color:#0284c7;font-weight:600;">edgeailabz@gmail.com</a></div>
+  </div>
+</footer>
+
+
+</body>
+</html>
